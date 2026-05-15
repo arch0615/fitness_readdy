@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @font-face {
+    font-family: 'Geist';
+    src: url('https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --brand-coral: #E66B5C;
+    --brand-amber: #E0A35E;
+    --brand-plum: #2A1F33;
+    --brand-electric: #5A8FFF;
+    --brand-teal: #4A8B8B;
+    --background: #FAF8F5;
+    --foreground: #1A1A1A;
+    --muted-foreground: #8B8680;
+    --card: #FFFFFF;
+    --border: #E8E4DF;
+    --accent: #F5F0EB;
+    --destructive: #DC2626;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Geist', system-ui, sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .bg-sunset {
+    background: linear-gradient(135deg, var(--brand-coral) 0%, var(--brand-amber) 100%);
+  }
+
+  .bg-plum-hero {
+    background: linear-gradient(180deg, #1a1220 0%, #2A1F33 50%, #1a1220 100%);
+  }
+
+  .bg-ink-hero {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 50%, #0d0d0d 100%);
+  }
+
+  .text-gradient-sunset {
+    background: linear-gradient(135deg, var(--brand-coral) 0%, var(--brand-amber) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-stroke-white {
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .shadow-glow-coral {
+    box-shadow: 0 8px 32px rgba(230, 107, 92, 0.35);
+  }
+
+  .texture-grain {
+    position: relative;
+  }
+
+  .texture-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .text-display {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-stretch: condensed;
+    text-transform: uppercase;
+  }
+
+  .text-display-tight {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    line-height: 0.9;
+  }
+}
